@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "vl53l9") (type "KiCad") (uri "${KIPRJMOD}/vl53l9.kicad_sym") (options "") (descr "VL53L9CX sub-board symbols"))
+)

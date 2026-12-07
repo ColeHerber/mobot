@@ -1,0 +1,91 @@
+Supplier,Supplier_PN,MPN,Manufacturer,Description,Needed,Order_Qty,Used_On
+Digi-Key,A101391CT-ND,1-84952-5,TE Connectivity,"FPC 15-pin 1.0mm bottom contact, hand-solderable (camera/ToF; same as ToF J1)",6,7,mobot Mainboard (J8); mobot ToF board (J1)
+Digi-Key,CT2063ST-ND,206-3ST,CTS Electrocomponents,CAN_ADDR,8,8,CouchBot Main board (SW3)
+Digi-Key,785-1000-1-ND,AO3400A,Alpha & Omega,AO3400A,3,5,mobot Mainboard (Q1)
+Digi-Key,AS5600-ASOMCT-ND,AS5600-ASOM,ams OSRAM,AS5600-ASOM_SOIC8_LF_T&RDP,8,8,CouchBot Main board (U2)
+Digi-Key,448-AS5600L-ASOM-SOIC8CT-ND,AS5600L-ASOM-SOIC8,Infineon Technologies,AS5600L-ASOM,8,8,CouchBot Main board (U3)
+Digi-Key,490-5258-1-ND,BLM18KG601SN1D,Murata,600R@100MHz,3,5,mobot Mainboard (FB1)
+Digi-Key,399-C1210C225K1RACTUCT-ND,C1210C225K1RACTU,KEMET,2.2uF 100V,20,25,CouchBot Power board (C14-C23)
+Digi-Key,445-14140-1-ND,C1608X5R1C685M080AB,TDK,6.8uF,8,12,CouchBot Main board (C7)
+Digi-Key,445-4116-1-ND,C2012X5R1E475K125AB,TDK,4.7uF 25V,3,5,mobot Mainboard (C11)
+Digi-Key,445-C3225X7R1E226M250ABCT-ND,C3225X7R1E226M250AB,TDK,22uF 25V,20,25,CouchBot Power board (C24-C33)
+Digi-Key,445-8912-1-ND,C3225X7S2A475K200AE,TDK,4.7uF 100V,12,15,CouchBot Power board (C6-C11)
+Digi-Key,311-1344-1-ND,CC0603KRX7R9BB104,YAGEO,100nF,24,34,CouchBot Main board (C3-C5)
+Digi-Key,445-6931-1-ND,CGA3E1X7R1E105K080AC,TDK,1uF,8,12,CouchBot Main board (C6)
+Digi-Key,1276-1067-1-ND,CL05A105KO5NNNC,Samsung,1uF 16V X5R 0402,12,20,"mobot ToF board (C3,C6,C9,C19)"
+Digi-Key,1276-6780-1-ND,CL21A226MOCLRNC,Samsung,22uF,6,10,"mobot Mainboard (C14,C15)"
+Digi-Key,1276-2910-1-ND,CL21A226MPQNNNE,Samsung,22uF 10V X5R 0805,6,10,"mobot ToF board (C1,C2)"
+Digi-Key,1276-3387-1-ND,CL32B106KBJNNNE,Samsung,10uF 50V X7R,12,15,mobot Mainboard (C39-C42)
+Digi-Key,541-0.0JCT-ND,CRCW04020000Z0ED,Vishay Dale,0R 0402,6,10,"mobot ToF board (R1,R2)"
+Digi-Key,541-1.00KLCT-ND,CRCW04021K00FKED,Vishay Dale,1k 0402,3,10,mobot ToF board (R4)
+Digi-Key,541-1.20KLCT-ND,CRCW04021K20FKED,Vishay Dale,1.2k 0402,6,10,"mobot ToF board (R3,R5)"
+Digi-Key,541-22.0KLCT-ND,CRCW040222K0FKED,Vishay Dale,22k,3,10,mobot Mainboard (R9)
+Digi-Key,541-100KHCT-ND,CRCW0603100KFKEA,Vishay Dale,100k,2,3,CouchBot Power board (R2)
+Digi-Key,541-120HCT-ND,CRCW0603120RFKEA,Vishay Dale,120,8,12,CouchBot Main board (R6)
+Digi-Key,A130704CT-ND,CRGP2512F39R,TE Connectivity,39R 2W,12,15,mobot Mainboard (R16-R19)
+Digi-Key,5912-DFT-XT30UPB-F30.G.Y-ND,DFT-XT30UPB-F30.G.Y,KaiFeng Electronic,"12V OUT 1,12V OUT 2,12V OUT 3,12V OUT 4,12V OUT 5",10,12,CouchBot Power board (J2-J6)
+Digi-Key,5912-DFT-XT30UPB-M30.G.Y-ND,DFT-XT30UPB-M30.G.Y,KaiFeng Electronic,ESC OUT,5,20,mobot Mainboard (J2); CouchBot Power board (J1)
+Digi-Key,HR1964CT-ND,DM3AT-SF-PEJM5,Hirose,microSD,3,4,mobot Mainboard (J6)
+Digi-Key,670-DX07S016JA1R1500CT-ND,DX07S016JA1R1500,JAE,USB-C,3,4,mobot Mainboard (J3)
+Digi-Key,50-ECS-2520MVLC-120-CN-TRCT-ND,ECS-2520MVLC-120-CN-TR,ECS,12 MHz CMOS oscillator 2520,3,3,mobot ToF board (Y1)
+Digi-Key,587-2980-1-ND,EMK212ABJ106KD-T,Taiyo Yuden,10uF,18,26,"mobot Mainboard (C21,C22,C25,C31,C35,C37)"
+Digi-Key,P0.0JCT-ND,ERJ-2GE0R00X,Panasonic,0R,3,10,mobot Mainboard (R15)
+Digi-Key,1965-ESP32-C3-WROOM-02-N4CT-ND,ESP32-C3-WROOM-02-N4,Espressif Systems,ESP32-C3-WROOM-02,8,8,CouchBot Main board (U1)
+Digi-Key,Y7220CT-ND,EXB-28V220JX,Panasonic,22,6,20,"mobot Mainboard (RN1,RN2)"
+Digi-Key,490-16431-1-ND,GCM155R71E104KE02D,Murata,100nF,12,20,"mobot Mainboard (C12); mobot ToF board (C12,C13,C21)"
+Digi-Key,490-4779-1-ND,GCM188R71H104KA57D,Murata,100nF,15,22,"mobot Mainboard (C36); CouchBot Power board (C5,C34-C38)"
+Digi-Key,490-5915-1-ND,GRM155R60J475ME47D,Murata,4.7uF 6.3V X5R 0402,6,10,"mobot ToF board (C18,C20)"
+Digi-Key,490-4516-1-ND,GRM155R71H103KA88D,Murata,10nF 50V X7R 0402,9,10,"mobot ToF board (C4,C7,C10)"
+Digi-Key,490-13243-1-ND,GRM187R61A226ME15D,Murata,22uF,6,10,"mobot Mainboard (C13,C17)"
+Digi-Key,490-9669-1-ND,GRM1885C1H472JA01D,Murata,4.7nF C0G,2,3,CouchBot Power board (C4)
+Digi-Key,490-7202-1-ND,GRM188R61E106MA73D,Murata,10uF 25V X5R 0603,15,20,"mobot ToF board (C5,C8,C11,C16,C17)"
+Digi-Key,490-3290-1-ND,GRM188R71E224KA88D,Murata,220nF,2,10,CouchBot Power board (C3)
+Digi-Key,490-3291-1-ND,GRM188R71E474KA12D,Murata,470nF 25V X7R (Q1 gate-source),2,10,CouchBot Power board (C39)
+Digi-Key,490-3285-1-ND,GRM188R72A104KA35D,Murata,100nF 100V,6,10,"CouchBot Power board (C1,C12,C13)"
+Digi-Key,490-10739-1-ND,GRM188R72A472KA01D,Murata,4.7nF 100V,2,3,CouchBot Power board (C2)
+Digi-Key,490-14466-1-ND,GRM21BR71C475KE51L,Murata,4.7uF X7R,3,5,mobot Mainboard (C9)
+Digi-Key,497-ISM6HG256XTRCT-ND,ISM6HG256XTR,STMicroelectronics,ISM6HG256XTR,3,3,mobot Mainboard (U7)
+Digi-Key,497-14019-1-ND,LDK130M12R,STMicroelectronics,LDO 1.2V 300mA SOT23-5,3,3,mobot ToF board (U4)
+Digi-Key,497-14020-1-ND,LDK130M18R,STMicroelectronics,LDO 1.8V 300mA SOT23-5,3,3,mobot ToF board (U3)
+Digi-Key,497-17799-1-ND,LDK130M28RY,STMicroelectronics,LDO 2.8V 300mA SOT23-5,3,3,mobot ToF board (U2)
+Digi-Key,160-1446-1-ND,LTST-C191KGKT,Lite-On,GREEN,2,3,CouchBot Power board (D5)
+Digi-Key,160-1447-1-ND,LTST-C191KRKT,Lite-On,RED,2,3,CouchBot Power board (D3)
+Digi-Key,160-1456-1-ND,LTST-C230KGKT,Lite-On,Green,8,12,CouchBot Main board (D2)
+Digi-Key,160-1457-1-ND,LTST-C230KRKT,Lite-On,Red,8,12,CouchBot Main board (D1)
+Digi-Key,353-MCAC25P10Y-TPCT-ND,MCAC25P10Y-TP,MCC,MCAC25P10Y,2,3,CouchBot Power board (Q1)
+Digi-Key,MMSZ5242BT1GOSCT-ND,MMSZ5242BT1G,onsemi,12V,2,3,CouchBot Power board (D2)
+Digi-Key,553-PA5120.481NLTCT-ND,PA5120.481NLT,Pulse,PA5120.481NLT 480nH,2,2,CouchBot Power board (L1)
+Digi-Key,1102-5680-ND,PI3526-00-LGIZ,Vicor,PI3526-00-LGIZ,2,2,CouchBot Power board (U1)
+Digi-Key,PI4ULS3V204ZBEXDICT-ND,PI4ULS3V204ZBEX,Diodes Inc,4-bit level shifter 14-TQFN 3.5x3.5,3,3,mobot ToF board (U5)
+Digi-Key,35-PREC002SAAN-RC-ND,PREC002SAAN-RC,Sullins Connector Solutions,CAN_Dupont,12,15,"CouchBot Main board (J4); CouchBot Power board (J8,J10)"
+Digi-Key,35-PREC004SAAN-RC-ND,PREC004SAAN-RC,Sullins Connector Solutions,START,12,15,mobot Mainboard (J4); mobot Mainboard (J10)
+Digi-Key,311-100KLRCT-ND,RC0402FR-07100KL,YAGEO,100k,6,10,"mobot Mainboard (R7,R21)"
+Digi-Key,311-120KLRCT-ND,RC0402FR-07120KL,YAGEO,120k,3,10,mobot Mainboard (R8)
+Digi-Key,311-2.20KLRCT-ND,RC0402FR-072K2L,YAGEO,2.2k,6,10,"mobot Mainboard (R30,R31)"
+Digi-Key,311-43.2KLRCT-ND,RC0402FR-0743K2L,YAGEO,43.2k,3,10,mobot Mainboard (R2)
+Digi-Key,311-100HRCT-ND,RC0603FR-07100RL,YAGEO,100,18,35,"CouchBot Main board (R9,R10); CouchBot Power board (R1)"
+Digi-Key,311-10.0KHRCT-ND,RC0603FR-0710KL,YAGEO,10k,28,44,"CouchBot Main board (R1-R3); CouchBot Power board (R8,R9)"
+Digi-Key,311-174KHRCT-ND,RC0603FR-07174KL,YAGEO,174k,3,10,mobot Mainboard (R1)
+Digi-Key,311-1.00KHRCT-ND,RC0603FR-071KL,YAGEO,1k,2,10,CouchBot Power board (R7)
+Digi-Key,311-4.70KHRCT-ND,RC0603FR-074K7L,YAGEO,4.7k,16,25,"CouchBot Main board (R4,R5)"
+Digi-Key,311-5.10KHRCT-ND,RC0603FR-075K1L,YAGEO,5.1k,16,25,"CouchBot Main board (R7,R8)"
+Digi-Key,311-330KCRCT-ND,RC0805FR-07330KL,YAGEO,330k,2,3,CouchBot Power board (R3)
+Digi-Key,311-47.0KCRCT-ND,RC0805FR-0747KL,YAGEO,47k 0805,2,3,CouchBot Power board (R4)
+Digi-Key,RG16P1.0KBCT-ND,RG1608P-102-B-T5,Susumu,1.00k 0.1%,2,3,CouchBot Power board (R6)
+Digi-Key,490-SCH16T-K01-10CT-ND,SCH16T-K01-10,Murata,SCH16T-K01-004,3,3,mobot Mainboard (U6)
+Digi-Key,455-1564-1-ND,SM02B-GHS-TB,JST,CAM TRIG (JST-GH 2-pin horizontal),16,20,mobot Mainboard (J9); mobot ToF board (J2); CouchBot Main board (J5); CouchBot Power board (J7)
+Digi-Key,455-1566-1-ND,SM04B-GHS-TB(LF)(SN),JST,DroneCAN JST-GH 4P,18,23,"CouchBot Main board (J1,J2); CouchBot Power board (J9)"
+Digi-Key,SMBJ15ALFCT-ND,SMBJ15A,Littelfuse,SMBJ15A,2,3,CouchBot Power board (D4)
+Digi-Key,SMBJ18CALFCT-ND,SMBJ18CA,Littelfuse,SMBJ18CA,3,4,mobot Mainboard (D1)
+Digi-Key,18-SMCJ51A-ECT-ND,SMCJ51A-E,Littelfuse,SMCJ51A,2,3,CouchBot Power board (D1)
+Digi-Key,EG2531CT-ND,TL3342F160QG/TR,E-Switch,"BOOT,RESET",16,20,"CouchBot Main board (SW1,SW2)"
+Digi-Key,541-TNPW060311K1BEEACT-ND,TNPW060311K1BEEA,Vishay Dale,11.1k 0.1%,2,3,CouchBot Power board (R5)
+Digi-Key,296-TPSM33620S3QRDNRQ1CT-ND,TPSM33620S3QRDNRQ1,Texas Instruments,TPSM33620S3QRDNRQ1,3,3,mobot Mainboard (U2)
+Digi-Key,568-UJA1169ATK/3ZCT-ND,UJA1169ATK/3Z,NXP,UJA1169ATK/3,8,8,CouchBot Main board (U4)
+Digi-Key,2073-USB4105-GF-ACT-ND,USB4105-GF-A,GCT,USB4105-GF-A,8,10,CouchBot Main board (J3)
+Digi-Key,497-VL53L9CXV0VE/1CT-ND,VL53L9CXV0VE/1,STMicroelectronics,VL53L9CX dToF 3D lidar module,3,3,mobot ToF board (U1)
+Digi-Key,490-10990-1-ND,ZRB18AR61C106ME01L,Murata,10uF,8,12,CouchBot Main board (C2)
+Digi-Key,490-ZRB18AR6YA106ME01LCT-ND,ZRB18AR6YA106ME01L,Murata,10uF,8,12,CouchBot Main board (C1)
+LCSC,C965555,WS2812B-2020,Worldsemi,,3,4,mobot Mainboard (D9)
+Waveshare,ESP32-P4-Module (32MB) store page,ESP32-P4-Module,Waveshare,,3,3,mobot Mainboard (U8)
+Waveshare,21653,OV9281-110 Camera,Waveshare,,3,3,"mobot Camera (off-board) (Camera module (off-board, plugs into J8))"

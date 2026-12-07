@@ -1,0 +1,4 @@
+Quantity,Supplier,Supplier_PN,MPN,Manufacturer,Est_Unit_Price,References,Per_Board,Needed_3_Boards
+4,LCSC,C965555,WS2812B-2020,Worldsemi,0.09,D9,1,3
+3,Waveshare,ESP32-P4-Module (32MB) store page,ESP32-P4-Module,Waveshare,10.99,U8,1,3
+3,Waveshare,21653,OV9281-110 Camera,Waveshare,25.99,"Camera module (off-board, plugs into J8)",1,3
