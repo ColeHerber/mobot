@@ -44544,7 +44544,7 @@
 			)
 		)
 	)
-	(text "TWAI: CAN_D = IO16 (TX), CAN_R = IO1 (RX). J12/J13 in parallel, DroneCAN pinout: 1 +5V (left open), 2 CANH, 3 CANL, 4 GND."
+	(text "TWAI: CAN_D = IO16 (TX), CAN_R = IO1 (RX). J12/J13 in parallel, DroneCAN pinout: 1 CAN_PWR (passed straight between the two ports, not connected to this board), 2 CANH, 3 CANL, 4 GND."
 		(exclude_from_sim no)
 		(at 396.24 825.5 0)
 		(effects
@@ -44565,14 +44565,6 @@
 			(justify left bottom)
 		)
 		(uuid "0290bfa0-54a8-456c-ae60-931cf938de36")
-	)
-	(no_connect
-		(at 502.92 756.92)
-		(uuid "724ec559-4035-41d1-bead-fef2cfa813b2")
-	)
-	(no_connect
-		(at 502.92 789.94)
-		(uuid "7bbd85e8-d10f-41a8-a771-89b0f5a8791b")
 	)
 (global_label "VBAT"
 	(shape input)
@@ -44805,6 +44797,52 @@
 		)
 	)
 )
+	(global_label "CAN_PWR"
+		(shape passive)
+		(at 502.92 756.92 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "785d4eb3-fc2a-4d8e-9550-00720581beac")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 502.92 756.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "CAN_PWR"
+		(shape passive)
+		(at 502.92 789.94 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "52cc4ae0-620d-498c-9ea2-f71692d8e037")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 502.92 789.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(sheet_instances
 		(path "/"
 			(page "1")

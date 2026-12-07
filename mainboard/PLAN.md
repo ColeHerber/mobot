@@ -137,7 +137,7 @@ That fits the TPSM33620's 2 A with margin. Turning the S3's Wi-Fi off (D15) keep
 
 ### D6. CAN — footprints only, all DNP on the bottom side.
 
-The Rolly CAN block is copied as-is: SN65HVD232 (U9) + 100 nF (C43), two JST-GH 4-pin ports in parallel (CAN0/CAN1, DroneCAN pinout: 1 +5V left open, 2 CAN+, 3 CAN-, 4 GND), and the 120 R terminator (R36) behind solder jumper CAN_TERM. TX = IO16 (same as Rolly); RX moves to **IO1** because IO17 is now the START LED. Rolly's schematic left R36/JP1 pin 1 unconnected; here they share net CAN_TERM so the terminator actually works when CAN_TERM is bridged.
+The Rolly CAN block is copied as-is: SN65HVD232 (U9) + 100 nF (C43), two JST-GH 4-pin ports in parallel (CAN0/CAN1, DroneCAN pinout: 1 CAN_PWR (pin 1 passed straight between the two ports, not tied to the board), 2 CAN+, 3 CAN-, 4 GND), and the 120 R terminator (R36) behind solder jumper CAN_TERM. TX = IO16 (same as Rolly); RX moves to **IO1** because IO17 is now the START LED. Rolly's schematic left R36/JP1 pin 1 unconnected; here they share net CAN_TERM so the terminator actually works when CAN_TERM is bridged.
 
 ### D7. Programming the P4 through the S3 — yes, and recommended
 
