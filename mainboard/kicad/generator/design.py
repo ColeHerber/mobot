@@ -120,7 +120,7 @@ J2 = W.place('Connector_Generic:Conn_01x02', 'J2', 'ESC OUT', 20.32, 55.88, {'1'
 yb = J['2'][1]                                    # battery rail
 W.wire(J['2'], (116.84, yb))
 W.wire((35.56, yb), (35.56, J2['2'][1]), J2['2'])
-W.place('Device:D_TVS', 'D1', 'SMBJ12CA', 55.88, yb + 3.81, {'2': WR, '1': 'GND'}, rot=90,
+W.place('Device:D_TVS', 'D1', 'SMBJ18CA', 55.88, yb + 3.81, {'2': WR, '1': 'GND'}, rot=90,
         footprint='Diode_SMD:D_SMB', fields=(5.08, -1.27))
 vC('C1', '2.2uF 100V', 71.12, yb, C1206)
 vC('C2', '2.2uF 100V', 86.36, yb, C1206)
@@ -216,7 +216,7 @@ W.region(770, 20)
 W.box(0, 0, 170, 115, 'Battery Voltage Sense / Power LED / Flags')
 W.glabel('VBAT', 12.7, 20.32, 180, 'input')
 W.wire((12.7, 20.32), (25.4, 20.32))
-r = vR('R8', '39k', 25.4, 20.32)
+r = vR('R8', '120k', 25.4, 20.32)
 vR('R9', '22k', 25.4, r['2'][1], bot='GND')
 yn = r['2'][1]
 W.wire(r['2'], (50.8, yn))
@@ -495,7 +495,7 @@ J = W.place('Connector_Generic:Conn_01x15', 'J8', 'CAMERA', 33.02, 63.5, {
     '1': 'GND', '2': 'CSI_D0_N', '3': 'CSI_D0_P', '4': 'GND', '5': 'CSI_D1_N', '6': 'CSI_D1_P', '7': 'GND',
     '8': 'CSI_CLK_N', '9': 'CSI_CLK_P', '10': 'GND', '11': 'CAM_PWR_EN', '12': None, '13': WR,
     '14': WR, '15': WR}, rot=180,
-    footprint='mobot:Molex_200528-0150_1x15-1MP_P1.00mm_Horizontal', fields='above')
+    footprint='Connector_FFC-FPC:TE_1-84952-5_1x15-1MP_P1.0mm_Horizontal', fields='above')
 p = J['15']
 y3 = 33.02
 W.wire(p, (p[0] + 5.08, p[1]), (p[0] + 5.08, y3), (116.84, y3))
@@ -513,7 +513,7 @@ vC('C38', '100nF', 116.84, y3)
 R('R32', '1k', 152.4, 93.98, 'SYNC', 'CAM_TRIG')
 R('R33', '1.2k DNP', 152.4, 109.22, 'CAM_TRIG', 'GND', dnp=True)
 W.place('Connector_Generic:Conn_01x02', 'J9', 'CAM TRIG', 236.22, 93.98, {'1': 'CAM_TRIG', '2': 'GND'},
-        footprint='Connector_JST:JST_SH_BM02B-SRSS-TB_1x02-1MP_P1.00mm_Vertical',
+        footprint='Connector_JST:JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal',
         src=CAN('Connector_Generic:Conn_01x02'), fields='right')
 W.note(5.08, 137.16, ['Pi FPC: pin 11 = camera power enable, 12 unused. Trigger wire to the camera board XVS/FSIN pad.',
                       'R33 fitted -> 1.8 V trigger level (if the Arducam pad is 1.8 V).'])
@@ -522,7 +522,7 @@ W.region(620, 660)
 W.box(0, 0, 280, 130, 'PWM_Connectors (3x4 servo header; servos on VBAT, ESC signal only)')
 # RN2 pairs run 4-5 (ESC) .. 1-8 (SPARE) so the S3 pins (IO11-14 top to bottom), the array and the
 # header SIG column (ESC at the top) route as one uncrossed bus.
-W.place('Device:R_Pack04', 'RN2', '33', 35.56, 43.18, {
+W.place('Device:R_Pack04', 'RN2', '22', 35.56, 43.18, {
     '4': 'PWM_ESC', '3': 'PWM_STEER_F', '2': 'PWM_STEER_R', '1': 'PWM_SPARE',
     '5': 'SIG_ESC', '6': 'SIG_STEER_F', '7': 'SIG_STEER_R', '8': 'SIG_SPARE'}, rot=270,
     footprint='Resistor_SMD:R_Array_Concave_4x0402', src=CAN('Device:R_Pack04'), fields='above')
@@ -535,7 +535,7 @@ for p in ('5', '8', '11'):
     W.wire(H[p], (xb, H[p][1]))
 W.wire((xb, H['11'][1]), (xb, 27.94), (213.36, 27.94))
 for i, ref in enumerate(('C39', 'C40', 'C41', 'C42')):
-    vC(ref, '22uF 25V X5R', 152.4 + 15.24 * i, 27.94, fp='Capacitor_SMD:C_1210_3225Metric')
+    vC(ref, '10uF 50V X7R', 152.4 + 15.24 * i, 27.94, fp='Capacitor_SMD:C_1210_3225Metric')
 W.glabel('VBAT', 213.36, 27.94, 0, 'input')
 for p in ('3', '6', '9', '12'):
     W.wire(H[p], (xb, H[p][1]))

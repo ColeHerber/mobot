@@ -44,9 +44,9 @@ Still open: D3 (heater at all?), D5 (power-topology details). Deferred: D11 (ser
 | 5 V buck | TPS54360B-Q1 (U4), L1, C6/C7/C11, Schottkys | 5 V rail (IMU LDO + heater) | **Keep** (parts on hand). **Re-derive the UVLO and FB resistors** (below). |
 | 3.3 V buck | TPSM33620-Q1 (U5) | 3.3 V logic | Keep, but **feed it from VBAT**. Its 3–36 V input range means logic survives deep sag. 2.2 MHz fixed, syncable 1.9–2.5 MHz. |
 | USB-C | JAE DX07S016 (J17), 5.1 k CC | The only USB port: S3, plus a bridge to the P4 (D7) | Keep the connector. **USBLC6-2 (U7) becomes a DNP footprint** (D13). |
-| Battery in | XT30 (XT30F1/M1), F1, D_TVS1 | Battery input + **XT30 ESC output** | Keep the XT30s. **Swap the TVS to SMBJ12CA**: SMBJ58A clamps above 60 V and does nothing on 2S. **No fuse** (removed per your call). |
-| PWM out | IO11–14 → RN1 33 Ω → 3-pin headers | ESC signal, front servo, rear servo, spare | Keep. Servo header pin 2 = **VBAT**. The ESC signal header pin 2 is **no-connect**, because the ESC BEC must not back-feed. |
-| ADC dividers | RN4 3.9 k / RN3 2.2 k (9.1 V FS) | Battery voltage | Keep one or two channels. |
+| Battery in | XT30 (XT30F1/M1), F1, D_TVS1 | Battery input + **XT30 ESC output** | Keep the XT30s. **TVS is SMBJ18CA** (board rated to 4S, 16.8 V): SMBJ58A clamps above 60 V and does nothing at this voltage. **No fuse** (removed per your call). |
+| PWM out | IO11–14 → RN2 22 Ω (same array as the SPI RN1) → 3-pin headers | ESC signal, front servo, rear servo, spare | Keep. Servo header pin 2 = **VBAT**. The ESC signal header pin 2 is **no-connect**, because the ESC BEC must not back-feed. |
+| ADC dividers | R8 120 k / R9 22 k (≈20 V FS, 4S) | Battery voltage | Keep one or two channels. |
 | Qwiic I²C | J11, R18/R19 4.7 k, IO8/9 | AS5600 encoder, alone on the bus (D10) | Keep as-is. Add a second Qwiic on I2C1 (IO16/17) for expansion. |
 | UART1 | IO41/42 | S3↔P4 link **and** P4 flashing path (D7) | Keep. |
 | Pogo pads | J3 (prog/reset/boot), J5 (IMU SPI tap) | — | **Removed** (D14). Replaced by S3 BOOT + RESET buttons and bare test pads. |
@@ -409,7 +409,7 @@ As in the architecture doc, plus the ISM6HG256X's scale factor above 300 °/s.
 - **Hardware heater cutoff removed.** Firmware handles safety (watchdog, duty cap, two-sensor temperature check). R21 gate pull-down kept.
 - **No fuse.** Four GND mounting holes. START is a PC-case style front-panel header J4 (1x4: switch on pins 1-2, LED+/LED- on 3-4; LED+ driven straight from S3 IO17, LED− to GND; the LED/harness supplies its own series resistor); RESET/BOOT are G-Switch GT-TC048D-H025-L1 (4.2 × 3.2 mm SMD).
 - **BOM trims:**
-  - Heater is now 4 × 39 Ω 2010, one per side of the SCH16T (≈ 2.6 W at 5 V).
+  - Heater is now 4 × 39 Ω (≈ 2.6 W at 5 V). *Dec 6: 2 W 2512s, still one per side on top, see below.*
   - SPI series resistors are one 4×22 Ω array (RN1).
   - Removed pull-ups that duplicate internal ones: S3 IO0 R206 + C204, SCH16T EXTRESN R302, P4 GPIO35 R402.
   - FAULT LED removed; the NeoPixel shows status and faults, and the LIFE LED stays.
@@ -421,3 +421,44 @@ As in the architecture doc, plus the ISM6HG256X's scale factor above 300 °/s.
   - Pads: (ch−1)·3 + row.
   - RN2 is wired straight into the SIG pins. V+ (except the ESC's) and GND are bussed, and C39–C42 sit on the V+ bus. RN2 pairs are 4-5 ESC, 3-6 STEER F, 2-7 STEER R, 1-8 SPARE (uncrossed bus).
 - **Debug UART0 (DNP):** J5 (S3) and J7 (P4), separate 3-pin JST-GH (SM03B-GHS-TB): 1 GND / 2 RX / 3 TX, footprints only, meant for the bottom side. J7 shares the P4<->S3 UART link (hold the S3 in reset to use it). Camera trigger J9 is now the vertical JST-SH (BM02B-SRSS-TB).
+
+---
+
+## Update — Dec 5: copper pours, thermal reliefs, heater placement
+
+### Copper pours and thermal reliefs (applied by `kicad/generator/pcb_thermals.py`)
+Before this, 14 of the 15 zones used **solid** pad connections, so every 0402 and every hand-soldered THT pin was fused into its plane. The policy now:
+
+| Where | Connection | Why |
+|---|---|---|
+| **Planes**: GND (all layers), island GND on F.Cu, island GND on B.Cu/In1, +3V3_IMU on In2 | Thermal relief by default: **0.25 mm gap, 0.30 mm spokes** (≥ the 0.254 mm zone minimum width) | Small passives heat evenly (no tombstoning). Pins can be reworked with an iron. |
+| **Pad pours**: the 11 small zones (VBAT ×3, buck SW node D4-K, pre-diode 5 V D5-A, +3.3V ×3, +3V3_IMU ×2, VREGA) | **Solid** | They exist to join a regulator to its diode, inductor and caps, or a cap to its pin. A relief would only add resistance, and most of them can't fit 2 spokes anyway. |
+| Exposed/thermal pads: U1 PowerPAD, U2 VOUT + GND pads (+ via arrays), U3 EP, mounting holes H1–H4 | Solid (pad override) | Heat path into the planes. |
+| Power path: U1 VIN/GND/SW pins, D1/D2/D4/D5, L1, buck caps C1/C2/C6/C7/C8 (1206), servo bulk C39–C42 (1210) | Solid | Current and loop inductance. These large parts reflow without tombstoning. |
+| SCH16T HEATSINK pins 1/24 | Solid | Heater → island copper → die. |
+| GND pins with room for only 1 spoke: U6 9/16, U8 40, J3 A1/A12/B1/B12, C20-2, C27-2 | Solid | Otherwise DRC reports starved thermals and they disconnect. |
+| XT30 J1/J2 | Relief, **2.0 mm spokes**, 0.3 mm gap | Hand-soldered THT on a 4-layer board. 4 × 2 mm spokes on every layer still carry the ESC current. |
+| Servo header J10 | Relief, 0.6 mm spokes | Hand-soldered. 3 A per pin. |
+| Everything else (0402/0603/0805 passives, IC signal/supply pins, connectors, test pads) | Inherits the relief | |
+
+Vias always connect solid. Rerun `pcb_thermals.py` after adding parts (idempotent), then refill: `kicad-cli pcb drc --refill-zones --save-board mobot_mainboard.kicad_pcb`. New starved-thermal DRC errors mean the pad goes in `STARVED`.
+
+### Heater placement (Dec 6, `kicad/generator/pcb_heater_top.py`)
+- R16–R19 are **39 Ω 2 W 2512** (TE CRGP2512F39R) on **F.Cu, one per side of the SCH16T**, like the old 2010s: R18 above, R19 below, R16 left, R17 right.
+  - R18 sits 0.4 mm left to clear the ISM_CS via, and R19 0.4 mm right to mirror it.
+  - R17 sits 0.8 mm low to clear the S3→SCH16T SPI vias. R16 sits 0.4 mm low, which also clears H2.
+  - The group centroid is within 0.3 mm of U6.
+- **Q1-D:** the original B.Cu tree from the Q1 drain via, plus via-in-pad on R18. R16's drain pad sits on the existing Q1 drain trace.
+- **+5V:** the existing In1/In2 +5V vias. R19 is via-in-pad. R16 gets a new 0.8 mm via with a short In2 link to the existing +5V trace.
+- A brief bottom-side version (Dec 5) was reverted. TP6 is back on its via.
+- The island F.Cu pour was widened (`generator/pcb_island_extend.py`, outline only) so all four resistors sit fully on island copper. The right side now has a pocket out to x 76.8. The left fills the notch above R16 but keeps 0.25 mm of bare board from H2, so the island doesn't sink heat into the mounting screw.
+
+### Servo V+ select jumper JP1 (Dec 6, `kicad/generator/pcb_servo_jumper.py`)
+- J10's servo V+ pins (5/8/11) are now net **SERVO_V+**. **JP1** on B.Cu next to J10 is `mobot:SolderJumper_3_Power_Spread`: top 5V (3.0 × 1.8 mm), a long middle SERVO_V+ pad (3.0 × 3.4 mm), bottom VBAT. Each bridge gap is 0.5 mm, but the 5V and VBAT pads are **4.4 mm apart**, so one blob can't short them (Dec 6, `generator/pcb_jp1_spread.py`). Bridge **middle–bottom for VBAT** or **middle–top for 5 V** with a fat solder blob. It ships **open**, so the servos are unpowered until you bridge one side.
+- C39–C42 stay on VBAT at the XT30s. R8 (battery sense) still taps VBAT.
+- **5 V capacity warning:** the 5 V rail (TPS54360B through the 8.2 µH 4 mm L1 and D5) was sized for the heater plus the IMU LDO, about 0.55 A. A steering servo can pull about 2.5 A at stall on 5 V, so 5 V mode is only for light or bench loads. It also puts servo noise on the rail that feeds the IMU LDO.
+- Mainboard change footprint: JP1 added, J10 V+ pads re-netted, 5 servo-trunk segments re-netted or replaced, plus three new jumper feeds. Nothing else moved.
+
+### VL53L9CX ToF sub-board (`kicad/tof_board/`)
+A drop-in for the OV9281 camera: same 15-pin FPC on J8 and the same trigger cable on J9, so it's the camera **or** the ToF (the P4 has one CSI port). See `kicad/tof_board/README.md`.
+

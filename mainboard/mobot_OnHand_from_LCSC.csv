@@ -1,0 +1,27 @@
+References,Needed_3_Boards,With_Margin,On_Hand_70pct,LCSC_Part,Covered,Note
+"C1,C2,C6",9,13,14,C170101 2.2uF 100V 1206 (same MPN),yes,
+"C3,C16,C18,C20,C23,C27-C30,C32,C38",33,47,70,C60474 100nF 16V X7R 0402,yes,"C12 sits on VLOGIC (up to 16.8V), so it still needs the 25V part"
+C4,3,5,70,C93654 6.8nF 50V 0402,yes,
+C5,3,5,70,C327068 39pF NP0 0402,yes,
+"C7,C8",6,9,14,C96123 47uF 10V 1206,yes,
+"C10,C19,C24,C26,C33,C34",18,26,70,C14445 1uF 10V X5R 0402,yes,10V is enough: highest rail on these is ~5V
+"D2,D3,D5,D6",12,17,21,C22452 SS54 SMA,yes,
+D4,3,5,14,C65009 SS56 SMA,yes,
+D7,3,5,7,C2986048 Everlight green 0603,yes,
+D8,3,5,70,C19171390 red 0603,yes,
+J1,3,5,14,C108769 Amass XT30UPB-F,yes,
+J11,3,5,7,C160390 BM04B-SRSS-TB,yes,
+R3,3,5,70,C2076758 162k 0402,yes,
+R4,3,5,70,C138057 13k 0402,yes,
+R5,3,5,70,C32297 59k 0402,yes,
+R6,3,5,70,C11660 10.2k 0402,yes,
+"R10,R20,R32",9,13,70,C106235 1k 0402,yes,
+"R11,R22-R29",27,38,70,C71617 10k 0402,yes,
+"R12,R13",6,9,70,C105872 5.1k 0402,yes,
+R14,3,5,70,C106232 100R 0402,yes,
+"R34,R35",6,9,70,C105871 4.7k 0402,yes,
+U1,3,3,7,C2687968 TPS54360BQDDARQ1,yes,
+U3,3,3,7,C2913198 ESP32-S3-WROOM-1-N8,yes,removes a Digi-Key backorder
+U5,3,5,7,C22365427 AP2112K-3.3 (MSKSEMI second source),yes,pin-compatible second source
+L1,3,5,7,C45958745 YSMC0430H-8R2MB 8.2uH 4.1mm,yes,CHECK: different inductor family than the FNR4010S footprint
+"SW1,SW2",6,9,14,C843674 G-Switch,yes,

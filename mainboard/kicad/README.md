@@ -17,3 +17,8 @@ Waveshare P4 module from Waveshare's DXF, G-Switch GT-TC048D-H025-L1 for RESET/B
 
 `generator/` holds the scripts that produced it (`python3 -I generator/design.py <out_dir>`); they also report
 estimated text/label overlaps. They overwrite the sheet, so **don't rerun them once the schematic has been edited by hand**.
+
+PCB helper scripts (run with KiCad's bundled python, `/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3`):
+`generator/pcb_thermals.py` sets the zone/thermal-relief policy (idempotent). `generator/pcb_heater_top.py` put the 2512 heater on top around the SCH16T and `generator/pcb_servo_jumper.py` added JP1 (both one-shot). Refill afterwards with
+`kicad-cli pcb drc --refill-zones --save-board mobot_mainboard.kicad_pcb`. See PLAN.md "Update — Dec 5".
+

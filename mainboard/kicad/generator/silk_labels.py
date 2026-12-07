@@ -4,7 +4,7 @@
 import sys, re
 LABEL = {'U1': '5V BUCK', 'U2': '3V3 REG', 'U3': 'ESP32-S3', 'U5': 'IMU LDO', 'U6': 'SCH16T GYRO',
          'U7': 'ISM6 IMU', 'U8': 'ESP32-P4', 'Q1': 'HEATER FET', 'D1': 'TVS', 'D9': 'RGB',
-         'D7': 'PWR', 'D8': 'LIFE', 'L1': '5V IND', 'FB1': 'FB', 'RN1': 'SPI 22R', 'RN2': 'PWM 33R'}
+         'D7': 'PWR', 'D8': 'LIFE', 'L1': '5V IND', 'FB1': 'FB', 'RN1': 'SPI 22R', 'RN2': 'PWM 22R'}
 H, TH = 0.8, 0.127
 mode, src, dst = sys.argv[1:4]
 if mode == 'sch':
