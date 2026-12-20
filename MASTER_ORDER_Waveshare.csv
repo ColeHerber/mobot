@@ -1,0 +1,3 @@
+Supplier,Supplier_PN,MPN,Manufacturer,Description,Needed,Order_Qty,Used_On
+Waveshare,ESP32-P4-Module (32MB) store page,ESP32-P4-Module,Waveshare,,3,3,mobot Mainboard (U8)
+Waveshare,21653,OV9281-110 Camera,Waveshare,,3,3,"mobot Camera (off-board) (Camera module (off-board, plugs into J8))"
