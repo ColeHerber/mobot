@@ -22,13 +22,13 @@ LIB = NAME
 DS_STM = 'https://www.st.com/resource/en/datasheet/stm32c092gb.pdf'
 DS_CAN = 'https://www.ti.com/lit/ds/symlink/tcan11623-q1.pdf'
 DS_ENC = 'https://www.infineon.com/row/public/documents/24/49/infineon-as5047p-datasheet-en.pdf'
-DS_OSC = 'https://ecsxtal.com/store/pdf/ECS-TXO-2016.pdf'
+DS_XTAL = 'https://ecsxtal.com/store/pdf/ECX-1637B2.pdf'
 DS_GH = 'https://www.jst-mfg.com/product/pdf/eng/eGH.pdf'
 
 FP_MCU = 'Package_DFN_QFN:QFN-28_4x4mm_P0.5mm'                       # ST UFQFPN28: no exposed pad
 FP_CAN = 'Package_SON:VSON-14-1EP_3x4.45mm_P0.65mm_EP1.6x4.2mm'      # TI DMT0014B
 FP_ENC = 'Package_SO:TSSOP-14_4.4x5mm_P0.65mm'
-FP_OSC = 'Oscillator:Oscillator_SMD_SiT_PQFN-4Pin_2.0x1.6mm'
+FP_XTAL = 'Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm'
 FP_J = 'Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal'
 C0402 = 'Capacitor_SMD:C_0402_1005Metric'
 C0603 = 'Capacitor_SMD:C_0603_1608Metric'
@@ -159,13 +159,13 @@ W.text('TEST (5) to GND. ABI / UVW / PWM outputs unused.', 157.48, 86.36)
 
 # --- MCU ----------------------------------------------------------------------------------------
 W.box(10.16, 101.6, 137.16, 96.52, 'MCU')
-nc = {n: None for n in ('2', '6', '7', '8', '9', '16', '17', '18', '19', '22', '23', '24', '25', '26', '27', '28')}
+nc = {n: None for n in ('6', '7', '8', '9', '16', '17', '18', '19', '22', '23', '24', '25', '26', '27', '28')}
 part(LIB + ':STM32C092GBUx', 'U1', 'STM32C092GBU6', 71.12, 147.32,
-     dict(nc, **{'1': 'CLK_40M', '3': V, '4': 'GND', '5': 'NRST', '10': 'ENC_CS', '11': 'ENC_SCK',
+     dict(nc, **{'1': 'OSC_IN', '2': 'OSC_OUT', '3': V, '4': 'GND', '5': 'NRST', '10': 'ENC_CS', '11': 'ENC_SCK',
                  '12': 'ENC_MISO', '13': 'ENC_MOSI', '14': 'CAN_RX', '15': 'CAN_TX', '20': 'SWDIO',
                  '21': 'SWCLK'}),
      FP_MCU, 'STM32C092GBU6', DS_STM, src=cust('STM32C092GBUx'), fields=(5.08, -25.4),
-     shapes={'CLK_40M': 'input', 'CAN_TX': 'output', 'CAN_RX': 'input', 'ENC_CS': 'output',
+     shapes={'OSC_IN': 'input', 'OSC_OUT': 'output', 'CAN_TX': 'output', 'CAN_RX': 'input', 'ENC_CS': 'output',
              'ENC_SCK': 'output', 'ENC_MOSI': 'output', 'ENC_MISO': 'input'})
 cap('C1', '100nF', 119.38, 132.08, V)
 cap('C2', '100nF', 119.38, 162.56, 'NRST')
@@ -175,13 +175,14 @@ W.text('PB0/PB1 = FDCAN1 RX/TX (ROM bootloader CAN pins).', 15.24, 190.5)
 W.text('PA4-PA7 = SPI1 (CS is a software GPIO).', 15.24, 193.04)
 
 # --- clock ----------------------------------------------------------------------------------------
-W.box(152.4, 101.6, 60.96, 96.52, '40 MHz TCXO')
-part('Oscillator:ASE-xxxMHz', 'Y1', '40MHz TCXO', 180.34, 137.16,
-     {'1': None, '2': 'GND', '3': 'CLK_40M', '4': V}, FP_OSC, 'ECS-TXO-2016-33-400-TR', DS_OSC,
-     fields=(5.08, -15.24), shapes={'CLK_40M': 'output'})
-cap('C4', '100nF', 180.34, 165.1, V)
-W.text('Pin 1 NC = output on.', 157.48, 185.42)
-W.text('HSE bypass into PC14.', 157.48, 187.96)
+W.box(152.4, 101.6, 60.96, 96.52, '40 MHz crystal')
+part('Device:Crystal_GND24', 'Y1', '40MHz 8pF', 182.88, 134.62,
+     {'1': 'OSC_IN', '2': 'GND', '3': 'OSC_OUT', '4': 'GND'}, FP_XTAL, 'ECS-400-8-37B2-CWY-TR', DS_XTAL,
+     fields=(7.62, -10.16))
+cap('C9', '8.2pF C0G', 167.64, 165.1, 'OSC_IN')
+cap('C10', '8.2pF C0G', 190.5, 165.1, 'OSC_OUT')
+W.text('HSE crystal mode on PC14/PC15.', 157.48, 185.42)
+W.text('Load caps assume ~4 pF stray.', 157.48, 187.96)
 
 # --- programming + mechanical -----------------------------------------------------------------------
 W.box(218.44, 101.6, 68.58, 96.52, 'Programming pads + mounting')

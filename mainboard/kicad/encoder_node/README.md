@@ -17,9 +17,10 @@ PDF: [`encoder_node.pdf`](encoder_node.pdf). Regenerate with `python3 generator/
 | U1 | STM32C092GBU6 | QFN-28 4x4 P0.5 (no exposed pad) |
 | U2 | TCAN11623DMTRQ1 | VSON-14 3x4.5, thermal pad to GND |
 | U3 | AS5047P-ATSM | TSSOP-14 |
-| Y1 | ECS-TXO-2016-33-400-TR | 2.0x1.6 4-pad |
+| Y1 | ECS-400-8-37B2-CWY-TR, 40 MHz crystal, 8 pF load | Crystal 2016 4-pad, pads 2 and 4 to GND |
 | J1 | SM04B-GHS-TB | JST GH horizontal |
-| C1-C6 | 100 nF 0402: MCU VDD, NRST, encoder, oscillator, VSUP (50 V), VIO | |
+| C1-C3, C5, C6 | 100 nF 0402: MCU VDD, NRST, encoder, VSUP (50 V), VIO | |
+| C9, C10 | 8.2 pF C0G 0402, crystal load | |
 | C7 | 4.7 uF 0603, 3V3 (at U2 pin 8) | |
 | C8 | 10 uF 0603, VFLT (at U2 pin 3) | |
 | R1 | 120 R 0603, **DNP** (fit only at a bus end) | |
@@ -31,7 +32,7 @@ The 0603 size for C7 and C8 was my choice. Pick 10 V or higher for both.
 
 | MCU pin | Signal | MCU pin | Signal |
 |---|---|---|---|
-| 1 PC14 | 40 MHz clock in | 12 PA6 | ENC_MISO |
+| 1 PC14, 2 PC15 | 40 MHz crystal (OSC_IN, OSC_OUT) | 12 PA6 | ENC_MISO |
 | 3 VDD | 3V3 | 13 PA7 | ENC_MOSI |
 | 4 VSS | GND | 14 PB0 | CAN_RX (FDCAN1) |
 | 5 PF2 | NRST | 15 PB1 | CAN_TX (FDCAN1) |
@@ -42,12 +43,14 @@ The 0603 size for C7 and C8 was my choice. Pick 10 V or higher for both.
 
 ## Datasheet conflicts and open items
 
-Nothing in the requested part list was changed. These are the points to know about.
+One part was changed from the request: the ECS-TXO-2016 TCXO and its 100 nF (C4) were replaced by a
+crystal and two load capacitors. These are the points to know about.
 
-1. **Clock pin (checked).** The 28-pin STM32C092 has no PF0-OSC_IN, so the clock goes to PC14-OSCX_IN
-   (pin 1). RM0490 confirms that on packages under 48 pins the HSE is always mapped to PC14/PC15,
-   whatever `HSE_NOT_REMAPPED` says. Firmware must select HSE **bypass**. PC14/PC15 are shared with
-   the LSE, so there can be no 32 kHz crystal.
+1. **Clock.** The crystal sits on PC14/PC15 (pins 1 and 2). RM0490 confirms that packages under 48 pins
+   always map the HSE there. Use HSE crystal mode (not bypass); no 32 kHz crystal is possible.
+   ST limits the crystal's critical transconductance to 1.5 mA/V. From the datasheet maximums
+   (40 ohm, 3 pF shunt, 8 pF load) this crystal gives 1.22 mA/V, so **do not substitute a crystal
+   without rechecking**. Its range is -30 to 85 C.
 2. **J1 order.** The request listed VIN, GND, CANH, CANL. J1 uses the DroneCAN order above instead,
    to match `CAN0`/`CAN1` on the mainboard, so a straight cable works.
 3. **Mainboard CAN is classic only.** ESP32-S3 TWAI + SN65HVD232 cannot receive CAN FD frames.
@@ -66,8 +69,8 @@ Nothing in the requested part list was changed. These are the points to know abo
    MCU on 3V3 undervoltage; it was not requested, so it is not wired.
 9. **Heat.** At 28 V the linear regulators in U2 can dissipate on the order of 1-2 W (estimate).
    Give the thermal pad vias and copper.
-10. **Footprint check.** Y1 uses a generic 2.0x1.6 4-pad footprint (SiT). Compare it with the ECS land
-    pattern before layout.
+10. **Crystal layout.** Put Y1, C9 and C10 right at pins 1 and 2. 8.2 pF assumes about 4 pF of stray
+    capacitance per side. Compare the stock 2016 footprint with the ECS land pattern before layout.
 
 ## Sources
 
@@ -75,9 +78,9 @@ Nothing in the requested part list was changed. These are the points to know abo
 - [STM32C092, DS14720](https://www.st.com/resource/en/datasheet/stm32c092gb.pdf)
 - [STM32C0 reference manual, RM0490](https://www.st.com/resource/en/reference_manual/rm0490-stm32c0-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
 - [AS5047P](https://www.infineon.com/row/public/documents/24/49/infineon-as5047p-datasheet-en.pdf)
-- [ECS-TXO-2016](https://ecsxtal.com/store/pdf/ECS-TXO-2016.pdf)
+- [ECS ECX-1637B2 crystal](https://ecsxtal.com/store/pdf/ECX-1637B2.pdf)
 - [JST GH](https://www.jst-mfg.com/product/pdf/eng/eGH.pdf)
 
-Symbols: `Device`, `Connector`, `Oscillator:ASE-xxxMHz` and power symbols are KiCad stock. `AS5047P`
+Symbols: `Device`, `Connector`, `Device:Crystal_GND24` and power symbols are KiCad stock. `AS5047P`
 is stock `AS5047D` (same pinout) renamed, with pin 12 made passive for 3.3 V mode. KiCad 10.0.9 has
 no STM32C092 or TCAN11623 symbol, so those two are drawn from the datasheet pin tables.
