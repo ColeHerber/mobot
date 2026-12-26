@@ -44,10 +44,10 @@ The 0603 size for C7 and C8 was my choice. Pick 10 V or higher for both.
 
 Nothing in the requested part list was changed. These are the points to know about.
 
-1. **Clock pin.** The 28-pin STM32C092 has no PF0-OSC_IN. The clock goes to PC14-OSCX_IN (pin 1),
-   the pins shared by HSE and LSE, so there can be no 32 kHz crystal. Firmware must select HSE
-   **bypass**. Before fab, confirm in RM0490 (not checked here) how HSE is mapped onto PC14 on this
-   package, including the `HSE_NOT_REMAPPED` option bit, or generate the clock tree in CubeMX.
+1. **Clock pin (checked).** The 28-pin STM32C092 has no PF0-OSC_IN, so the clock goes to PC14-OSCX_IN
+   (pin 1). RM0490 confirms that on packages under 48 pins the HSE is always mapped to PC14/PC15,
+   whatever `HSE_NOT_REMAPPED` says. Firmware must select HSE **bypass**. PC14/PC15 are shared with
+   the LSE, so there can be no 32 kHz crystal.
 2. **J1 order.** The request listed VIN, GND, CANH, CANL. J1 uses the DroneCAN order above instead,
    to match `CAN0`/`CAN1` on the mainboard, so a straight cable works.
 3. **Mainboard CAN is classic only.** ESP32-S3 TWAI + SN65HVD232 cannot receive CAN FD frames.
@@ -73,6 +73,7 @@ Nothing in the requested part list was changed. These are the points to know abo
 
 - [TCAN11623-Q1, SLLSF83B](https://www.ti.com/lit/ds/symlink/tcan11623-q1.pdf)
 - [STM32C092, DS14720](https://www.st.com/resource/en/datasheet/stm32c092gb.pdf)
+- [STM32C0 reference manual, RM0490](https://www.st.com/resource/en/reference_manual/rm0490-stm32c0-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
 - [AS5047P](https://www.infineon.com/row/public/documents/24/49/infineon-as5047p-datasheet-en.pdf)
 - [ECS-TXO-2016](https://ecsxtal.com/store/pdf/ECS-TXO-2016.pdf)
 - [JST GH](https://www.jst-mfg.com/product/pdf/eng/eGH.pdf)
