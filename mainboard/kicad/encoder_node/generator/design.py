@@ -25,8 +25,8 @@ DS_ENC = 'https://www.infineon.com/row/public/documents/24/49/infineon-as5047p-d
 DS_XTAL = 'https://ecsxtal.com/store/pdf/ECX-1637B2.pdf'
 DS_GH = 'https://www.jst-mfg.com/product/pdf/eng/eGH.pdf'
 
-FP_MCU = 'Package_DFN_QFN:QFN-28_4x4mm_P0.5mm'                       # ST UFQFPN28: no exposed pad
-FP_CAN = 'Package_SON:VSON-14-1EP_3x4.45mm_P0.65mm_EP1.6x4.2mm'      # TI DMT0014B
+FP_MCU = 'encoder_node:QFN-28_4x4mm_P0.5mm'                       # ST UFQFPN28: no exposed pad
+FP_CAN = 'encoder_node:VSON-14-1EP_3x4.45mm_P0.65mm_EP1.6x4.2mm'      # TI DMT0014B
 FP_ENC = 'Package_SO:TSSOP-14_4.4x5mm_P0.65mm'
 FP_XTAL = 'Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm'
 FP_J = 'Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal'

@@ -4,18 +4,28 @@ Sub-project of the mainboard: **schematic only, no PCB yet**. Open `encoder_node
 PDF: [`encoder_node.pdf`](encoder_node.pdf). Regenerate with `python3 generator/design.py`
 (this overwrites the schematic and symbol library, so hand edits are lost).
 
+## Footprints and 3D models
+
+All footprints are KiCad stock except U1 and U2, which are copies in `encoder_node.pretty` pointing at
+models in `3d/`, because KiCad 10.0.9 ships no STEP file for them. Those two models are simple
+body-and-terminal shapes built from the ST and TI package dimensions by `generator/models.py`.
+H1/H2 (holes) and TP1-TP5 (bare pads) have no model by design.
+
 ## Layout constraints (for the PCB)
 
 - 16 x 16 mm board, two M2.5 mounting holes (H1, H2) on one diagonal.
 - **U3 (AS5047P) alone on the back, centered.** The magnet axis goes over the package center.
 - Everything else on the front. Each part has a `Side` field.
 
+- Front courtyards, holes included, total about 203 of 256 mm2 (79 %): placement and routing will be tight.
+- Hole centers about 5.5 mm from board center in X and Y keep their courtyards clear of U3.
+
 ## Parts
 
-| Ref | Part | Footprint (KiCad stock) |
+| Ref | Part | Footprint (KiCad stock unless noted) |
 |---|---|---|
-| U1 | STM32C092GBU6 | QFN-28 4x4 P0.5 (no exposed pad) |
-| U2 | TCAN11623DMTRQ1 | VSON-14 3x4.5, thermal pad to GND |
+| U1 | STM32C092GBU6 | `encoder_node:` QFN-28 4x4 P0.5 (no exposed pad) |
+| U2 | TCAN11623DMTRQ1 | `encoder_node:` VSON-14 3x4.5, thermal pad to GND |
 | U3 | AS5047P-ATSM | TSSOP-14 |
 | Y1 | ECS-400-8-37B2-CWY-TR, 40 MHz crystal, 8 pF load | Crystal 2016 4-pad, pads 2 and 4 to GND |
 | J1 | SM04B-GHS-TB | JST GH horizontal |
@@ -70,7 +80,7 @@ crystal and two load capacitors. These are the points to know about.
 9. **Heat.** At 28 V the linear regulators in U2 can dissipate on the order of 1-2 W (estimate).
    Give the thermal pad vias and copper.
 10. **Crystal layout.** Put Y1, C9 and C10 right at pins 1 and 2. 8.2 pF assumes about 4 pF of stray
-    capacitance per side. Compare the stock 2016 footprint with the ECS land pattern before layout.
+    capacitance per side. The stock 2016 footprint matches the ECS land pattern to within 0.05 mm.
 
 ## Sources
 

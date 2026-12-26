@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "encoder_node") (type "KiCad") (uri "${KIPRJMOD}/encoder_node.pretty") (options "") (descr "Encoder node footprints"))
+)
